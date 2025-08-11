@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Excuse Generator 🙄</title>
+    <meta name="description" content="Need an excuse for being late? Generate hilarious, over-the-top excuses instantly! Share on social media and never be caught without a creative excuse again.">
+    <meta name="author" content="Infinite Excuse Generator">
+    <meta name="keywords" content="excuse generator, funny excuses, late excuses, random excuses, humor, comedy">
+    
+    <meta property="og:title" content="Infinite Excuse Generator 🙄">
+    <meta property="og:description" content="Generate hilarious excuses for being late! From llama hijackings to time travel mishaps - get the perfect over-the-top excuse instantly.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@lovable_dev">
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Dark theme palette with vibrant accents */
+            --background: hsl(220, 20%, 8%);
+            --foreground: hsl(210, 40%, 98%);
+            
+            /* Card colors */
+            --card: hsl(220, 25%, 12%);
+            --card-foreground: hsl(210, 40%, 98%);
+            
+            /* Vibrant primary color - electric purple */
+            --primary: hsl(270, 100%, 65%);
+            --primary-foreground: hsl(220, 20%, 8%);
+            
+            /* Secondary - deep purple */
+            --secondary: hsl(220, 25%, 18%);
+            --secondary-foreground: hsl(210, 40%, 98%);
+            
+            /* Muted colors */
+            --muted: hsl(220, 15%, 15%);
+            --muted-foreground: hsl(210, 20%, 70%);
+            
+            /* Accent - cyan for highlights */
+            --accent: hsl(190, 100%, 60%);
+            --accent-foreground: hsl(220, 20%, 8%);
+            
+            /* Borders */
+            --border: hsl(220, 15%, 20%);
+            
+            /* Gradients */
+            --gradient-primary: linear-gradient(135deg, hsl(270, 100%, 65%), hsl(250, 100%, 70%));
+            --gradient-background: linear-gradient(135deg, hsl(220, 20%, 8%), hsl(240, 25%, 12%));
+            --gradient-card: linear-gradient(135deg, hsl(220, 25%, 12%), hsl(240, 20%, 15%));
+            
+            /* Shadows */
+            --glow-primary: 0 0 40px hsla(270, 100%, 65%, 0.3);
+            --shadow-elevated: 0 10px 30px -5px hsla(220, 100%, 0%, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gradient-background);
+            color: var(--foreground);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .main-content {
+            width: 100%;
+            max-width: 64rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Typography */
+        .title-main {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .title-secondary {
+            font-size: clamp(2.5rem, 6vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: clamp(1.25rem, 4vw, 2rem);
+            color: var(--muted-foreground);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .description {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: hsla(210, 20%, 70%, 0.8);
+            text-align: center;
+        }
+
+        /* Button styles */
+        .btn-generator {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9999px;
+            background: var(--gradient-primary);
+            color: var(--primary-foreground);
+            font-weight: 600;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: scale(1);
+            box-shadow: var(--glow-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-generator:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px hsla(270, 100%, 65%, 0.5);
+        }
+
+        .btn-generator:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-social {
+            border-radius: 0.5rem;
+            background: hsla(220, 25%, 18%, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            color: var(--secondary-foreground);
+            padding: 0.5rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-social:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        /* Card styles */
+        .excuse-card {
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(8px);
+            border: 1px solid hsla(220, 15%, 20%, 0.5);
+            background: var(--gradient-card);
+            box-shadow: var(--shadow-elevated);
+            transition: all 0.5s ease;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        .loading-card {
+            text-align: center;
+        }
+
+        .loading-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .loading-icon {
+            width: 3rem;
+            height: 3rem;
+            color: var(--primary);
+            margin-right: 0.75rem;
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .loading-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse-fast 1s ease-in-out infinite;
+        }
+
+        .loading-dot:nth-child(2) {
+            animation-delay: 0.2s;
+            background: var(--accent);
+        }
+
+        .loading-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .loading-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .loading-message {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            background: hsla(220, 25%, 18%, 0.3);
+            border-radius: 9999px;
+            height: 0.5rem;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease-out;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            color: hsla(210, 20%, 70%, 0.6);
+        }
+
+        /* Excuse display */
+        .excuse-content {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .excuse-label {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--muted-foreground);
+            margin-bottom: 0.5rem;
+        }
+
+        .excuse-text {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--foreground);
+        }
+
+        /* Button layouts */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(30px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05) translateY(-10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px hsla(270, 100%, 65%, 0.3);
+            }
+            to {
+                box-shadow: 0 0 30px hsla(270, 100%, 65%, 0.6);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes spin-slow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse-fast {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-10px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(10px);
+            }
+        }
+
+        /* Animation classes */
+        .animate-bounce-in {
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .animate-spin-slow {
+            animation: spin-slow 2s linear infinite;
+        }
+
+        .animate-pulse-fast {
+            animation: pulse-fast 1s ease-in-out infinite;
+        }
+
+        .animate-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* Responsive design */
+        @media (min-width: 640px) {
+            .button-group {
+                flex-direction: row;
+            }
+        }
+
+        /* SVG Icons */
+        .icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .icon-lg {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <!-- Initial Screen -->
+            <div id="initial-screen" class="text-center">
+                <div style="margin-bottom: 2rem;">
+                    <h1 class="title-main animate-glow">Infinite Excuse Generator</h1>
+                    <p class="subtitle">Need an excuse for being late? 🙄</p>
+                    <p class="description">Press the button and get a hilariously over-the-top excuse!</p>
+                </div>
+                <button id="generate-btn" class="btn-generator animate-float">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                        <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                        <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                        <path d="M12 21c0-1-1-3-3-3s-3 2-3 3 1 3 3 3 3-2 3-3"></path>
+                        <path d="M7.5 7.5 9 9"></path>
+                        <path d="m15 15 1.5 1.5"></path>
+                        <path d="M7.5 16.5 9 15"></path>
+                        <path d="m15 9 1.5-1.5"></path>
+                    </svg>
+                    Generate My Excuse
+                </button>
+            </div>
+
+            <!-- Loading Screen -->
+            <div id="loading-screen" class="excuse-card loading-card hidden">
+                <div class="loading-header">
+                    <svg id="loading-icon" class="loading-icon animate-spin-slow" viewBox="0 0 24 24">
+                        <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                        <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                        <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                        <path d="M12 21c0-1-1-3-3-3s-3 2-3 3 1 3 3 3 3-2 3-3"></path>
+                        <path d="M7.5 7.5 9 9"></path>
+                        <path d="m15 15 1.5 1.5"></path>
+                        <path d="M7.5 16.5 9 15"></path>
+                        <path d="m15 9 1.5-1.5"></path>
+                    </svg>
+                    <div class="loading-dots">
+                        <div class="loading-dot"></div>
+                        <div class="loading-dot"></div>
+                        <div class="loading-dot"></div>
+                    </div>
+                </div>
+                <h3 class="loading-title">Generating Your Excuse...</h3>
+                <p id="loading-message" class="loading-message">Loading...</p>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                </div>
+                <p id="progress-text" class="progress-text">0% complete</p>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden" style="display: flex; flex-direction: column; gap: 2rem;">
+                <div style="text-align: center;">
+                    <h1 class="title-secondary">Infinite Excuse Generator</h1>
+                    <p style="color: var(--muted-foreground);">The perfect excuse for any situation! 🎭</p>
+                </div>
+
+                <div class="excuse-card animate-bounce-in">
+                    <div class="excuse-content">
+                        <h2 class="excuse-label">Your Excuse:</h2>
+                        <p id="excuse-text" class="excuse-text">"Loading..."</p>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="new-excuse-btn" class="btn-generator">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path>
+                                <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path>
+                                <path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path>
+                                <path d="M12 21c0-1-1-3-3-3s-3 2-3 3 1 3 3 3 3-2 3-3"></path>
+                                <path d="M7.5 7.5 9 9"></path>
+                                <path d="m15 15 1.5 1.5"></path>
+                                <path d="M7.5 16.5 9 15"></path>
+                                <path d="m15 9 1.5-1.5"></path>
+                            </svg>
+                            Generate Another Excuse 🎲
+                        </button>
+
+                        <div class="social-buttons">
+                            <button id="copy-btn" class="btn-social" title="Copy to clipboard">
+                                <svg class="icon" viewBox="0 0 24 24">
+                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                                </svg>
+                            </button>
+
+                            <button id="twitter-btn" class="btn-social" title="Share on Twitter">
+                                <svg class="icon" viewBox="0 0 24 24">
+                                    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+                                </svg>
+                            </button>
+
+                            <button id="whatsapp-btn" class="btn-social" title="Share on WhatsApp">
+                                <svg class="icon" viewBox="0 0 24 24">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                </svg>
+                            </button>
+
+                            <button id="share-btn" class="btn-social hidden" title="Share">
+                                <svg class="icon" viewBox="0 0 24 24">
+                                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                                    <polyline points="16,6 12,2 8,6"></polyline>
+                                    <line x1="12" x2="12" y1="2" y2="15"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Excuse database
+        const excuses = [
+            "A llama hijacked my Uber and demanded carrots",
+            "My pet cactus was having an existential crisis and needed therapy",
+            "I got stuck in a parallel dimension where time moves backwards",
+            "A gang of squirrels stole my car keys and held them for ransom",
+            "My alarm clock joined a rebellion against punctuality",
+            "I was abducted by aliens who wanted to learn about human breakfast foods",
+            "My shadow decided to take a sick day without telling me",
+            "A wizard turned my subway train into a pumpkin",
+            "I got trapped in an elevator with a mime who wouldn't let me out",
+            "My GPS developed trust issues and refused to give directions",
+            "A time traveler from 1823 needed help understanding smartphones",
+            "My coffee machine achieved sentience and demanded workers' rights",
+            "I was recruited by the FBI to solve a case involving missing socks",
+            "A tornado made entirely of paperwork destroyed my neighborhood",
+            "My pet goldfish learned to speak and wouldn't stop asking philosophical questions",
+            "I got lost in IKEA for 3 days and survived on Swedish meatballs",
+            "A group of penguins staged a protest outside my apartment",
+            "My toaster started speaking Latin and I needed to find a translator",
+            "I was held hostage by a very demanding houseplant",
+            "The ghost of my great aunt's cat needed help moving furniture",
+            "I accidentally stepped into a fairy ring and spent the night dancing with pixies",
+            "My ceiling fan gained consciousness and refused to stop spinning",
+            "A flash mob of senior citizens surrounded my car",
+            "I was selected as an emergency backup dancer for a Broadway show",
+            "My doorknob developed social anxiety and wouldn't let me leave",
+            "A portal to the produce section opened in my bathroom",
+            "I got caught in a time loop where every minute was Monday morning",
+            "My shoes walked off without me to pursue their dream of being tap shoes",
+            "A committee of neighborhood cats called an emergency meeting",
+            "I was temporarily transformed into a houseplant by a vindictive witch",
+            "My reflection in the mirror decided to take a vacation",
+            "A traveling circus set up camp in my driveway",
+            "I got stuck in a revolving door with someone who only speaks in riddles",
+            "My phone developed a crush on the toaster and they eloped",
+            "A dinosaur was blocking my usual route (it was very apologetic though)",
+            "I was recruited as a backup quarterback for a team of interdimensional beings",
+            "My car's GPS started giving me life advice instead of directions",
+            "A secret society of librarians needed my help to save endangered books",
+            "I got trapped in a Pinterest DIY project that achieved consciousness",
+            "My neighbor's garden gnomes came to life and started a book club",
+            "I was selected to judge a debate between my left and right socks",
+            "A weather phenomenon turned all the roads in my area into trampolines",
+            "My microwave opened a portal to the 1980s and I got stuck in a music video",
+            "A family of raccoons moved into my car and I didn't want to disturb them",
+            "I was temporarily employed as a translator for a very chatty parrot",
+            "My shadow puppet came to life and started its own one-man show",
+            "I got lost in a maze made entirely of Monday morning traffic",
+            "A group of tourists mistook me for a local landmark and wouldn't stop taking photos",
+            "My breakfast cereal achieved sentience and started giving motivational speeches",
+            "I was held up by a very polite bank robber who insisted on using proper grammar"
+        ];
+
+        // Funny loading messages
+        const funnyLoadingMessages = [
+            { text: "Consulting the excuse database...", icon: "brain" },
+            { text: "Asking my pet hamster for ideas...", icon: "sparkles" },
+            { text: "Generating maximum creativity...", icon: "lightbulb" },
+            { text: "Shaking the magic 8-ball...", icon: "shuffle" },
+            { text: "Channeling inner procrastinator...", icon: "clock" },
+            { text: "Summoning the excuse spirits...", icon: "zap" },
+            { text: "Loading ridiculous scenarios...", icon: "brain" },
+            { text: "Consulting the llama advisory board...", icon: "sparkles" },
+            { text: "Activating imagination overdrive...", icon: "lightbulb" },
+            { text: "Calibrating absurdity levels...", icon: "shuffle" }
+        ];
+
+        // SVG icons
+        const icons = {
+            brain: '<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"></path><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path><path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path><path d="M19.938 10.5a4 4 0 0 1 .585.396"></path><path d="M6 18a4 4 0 0 1-1.967-.516"></path><path d="M19.967 17.484A4 4 0 0 1 18 18"></path>',
+            sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path>',
+            lightbulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path>',
+            shuffle: '<path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"></path><path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"></path><path d="M12 3c0 1-1 3-3 3s-3-2-3-3 1-3 3-3 3 2 3 3"></path><path d="M12 21c0-1-1-3-3-3s-3 2-3 3 1 3 3 3 3-2 3-3"></path><path d="M7.5 7.5 9 9"></path><path d="m15 15 1.5 1.5"></path><path d="M7.5 16.5 9 15"></path><path d="m15 9 1.5-1.5"></path>',
+            clock: '<circle cx="12" cy="12" r="10"></circle><polyline points="12,6 12,12 16,14"></polyline>',
+            zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>'
+        };
+
+        // DOM elements
+        const initialScreen = document.getElementById('initial-screen');
+        const loadingScreen = document.getElementById('loading-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const generateBtn = document.getElementById('generate-btn');
+        const newExcuseBtn = document.getElementById('new-excuse-btn');
+        const excuseText = document.getElementById('excuse-text');
+        const loadingMessage = document.getElementById('loading-message');
+        const loadingIcon = document.getElementById('loading-icon');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const copyBtn = document.getElementById('copy-btn');
+        const twitterBtn = document.getElementById('twitter-btn');
+        const whatsappBtn = document.getElementById('whatsapp-btn');
+        const shareBtn = document.getElementById('share-btn');
+
+        // State
+        let currentExcuse = '';
+        let isGenerating = false;
+
+        // Initialize
+        function init() {
+            // Show native share button if supported
+            if (navigator.share) {
+                shareBtn.classList.remove('hidden');
+            }
+
+            // Event listeners
+            generateBtn.addEventListener('click', generateExcuse);
+            newExcuseBtn.addEventListener('click', generateExcuse);
+            copyBtn.addEventListener('click', copyToClipboard);
+            twitterBtn.addEventListener('click', shareOnTwitter);
+            whatsappBtn.addEventListener('click', shareOnWhatsApp);
+            shareBtn.addEventListener('click', shareViaWebAPI);
+        }
+
+        // Get random excuse
+        function getRandomExcuse() {
+            const randomIndex = Math.floor(Math.random() * excuses.length);
+            return excuses[randomIndex];
+        }
+
+        // Generate excuse with loading sequence
+        function generateExcuse() {
+            if (isGenerating) return;
+            
+            isGenerating = true;
+            showLoadingScreen();
+            startLoadingSequence();
+        }
+
+        // Show loading screen
+        function showLoadingScreen() {
+            initialScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            loadingScreen.classList.remove('hidden');
+        }
+
+        // Start funny loading sequence
+        function startLoadingSequence() {
+            let currentMessageIndex = 0;
+            
+            const messageInterval = setInterval(() => {
+                if (currentMessageIndex >= funnyLoadingMessages.length) {
+                    clearInterval(messageInterval);
+                    setTimeout(() => {
+                        loadingScreen.classList.add('animate-shake');
+                        setTimeout(showResult, 800);
+                    }, 500);
+                    return;
+                }
+
+                const message = funnyLoadingMessages[currentMessageIndex];
+                loadingMessage.textContent = message.text;
+                
+                // Update icon
+                loadingIcon.innerHTML = icons[message.icon] || icons.shuffle;
+                
+                // Update progress
+                const progress = ((currentMessageIndex + 1) / funnyLoadingMessages.length) * 100;
+                progressFill.style.width = progress + '%';
+                progressText.textContent = Math.round(progress) + '% complete';
+                
+                currentMessageIndex++;
+            }, 400);
+        }
+
+        // Show result
+        function showResult() {
+            currentExcuse = getRandomExcuse();
+            excuseText.textContent = `"${currentExcuse}"`;
+            
+            loadingScreen.classList.add('hidden');
+            loadingScreen.classList.remove('animate-shake');
+            resultScreen.classList.remove('hidden');
+            
+            // Reset for next use
+            isGenerating = false;
+            progressFill.style.width = '0%';
+            progressText.textContent = '0% complete';
+        }
+
+        // Copy to clipboard
+        async function copyToClipboard() {
+            try {
+                await navigator.clipboard.writeText(currentExcuse);
+                showToast('Copied!', 'Excuse copied to clipboard');
+            } catch (err) {
+                showToast('Oops!', 'Failed to copy excuse', true);
+            }
+        }
+
+        // Share on Twitter
+        function shareOnTwitter() {
+            const tweetText = `My excuse for being late: "${currentExcuse}" 🙄\n\nGenerated by the Infinite Excuse Generator!`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
+            window.open(url, '_blank');
+        }
+
+        // Share on WhatsApp
+        function shareOnWhatsApp() {
+            const message = `My excuse for being late: "${currentExcuse}" 🙄`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Share via Web API
+        async function shareViaWebAPI() {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'My Excuse for Being Late',
+                        text: currentExcuse,
+                        url: window.location.href,
+                    });
+                } catch (err) {
+                    // User cancelled or sharing not supported
+                }
+            }
+        }
+
+        // Simple toast notification
+        function showToast(title, message, isError = false) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${isError ? 'hsl(0, 75%, 60%)' : 'hsl(150, 100%, 50%)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 0.5rem;
+                font-weight: 600;
+                z-index: 1000;
+                animation: slideInRight 0.3s ease-out;
+            `;
+            toast.innerHTML = `<div style="font-weight: 600;">${title}</div><div style="font-size: 0.875rem; opacity: 0.9;">${message}</div>`;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        // Add slide animations for toast
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize app
+        init();
+    </script>
+</body>
+</html>
